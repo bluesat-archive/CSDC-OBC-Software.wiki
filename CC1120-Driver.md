@@ -1,10 +1,23 @@
-CC1120 Driver
+Contents
 ----
+* [CC1120 Description](#cc1120-description)
+* [Driver Overview](#driver-overview)
+* [Development Tools](#development-tools)
+* [Microcontroller Interface](#microcontroller-interface)
+  * [SPI Address Space](#spi-address-space)
+    * [Register Space Access And Extended Register Space Access](#register-space-access-and-extended-register-space-access)
+    * [Command Strobes](#command-strobes)
+    * [Direct FIFO Access](#direct-fifo-access)
+    * [Standard FIFO Access](#standard-fifo-access)
+* [Glossary](#glossary)
+* [Sources](#sources)
 
-### CC1120 Description
+CC1120 Description
+----
 CC1120 is from a family of high performance low power RF transceivers designed for operation with a companion MCU, in BLUEsat's case the Arduino Due (OBC). CC1120 automates all common RF related tasks, greatly offloading the OBC. CC1120 will be interfaced to the OBC over a 4-wire SPI interface, allowing the OBC to configure the CC1120, program the CC1120 into different modes, read and write buffered data, and read status information.
 
-### Overview of driver
+Driver Overview
+----
 
 The following key parameters can be programmed over the SPI interface, this driver aim's to configure all of them.
 
@@ -21,17 +34,19 @@ The following key parameters can be programmed over the SPI interface, this driv
 * Data whitening
 * Enhanced Wake-On-Radio (eWOR)
 
-#### Driver Location
+### Driver Location
 
 The CC1120 Driver is located in `src > Drivers > CC1120`
 
-### Development Tools
+Development Tools
+----
 
 The CC1120 can be configured using TI's SmartRF Studio software. The software is very useful for evaluating performance and debugging. The software is used alongside the TreEB with a the MSP430 USB-Debug-Interface. Bluesat has two TrxEB's available and one MSP430.
 
 Saleae Logic and the Logic Analiser can be used to sniff the SPI lines to monitor communication and debug. There is only one Logic Analiser available in BLUEsat.
 
-### Microcontroller Interface
+Microcontroller Interface
+----
 
 CC1120 is configured with SPI, where CC1120 is the slave. This interface is used to read and write buffered data. 
 
@@ -51,11 +66,11 @@ The **Burst Bit** allows registers with consecutive address to be accessed effic
 
 Refer to the [SPI Address Space](SPI Address Space) for different uses of the **6-Bit Address**.
 
-#### SPI Timing Requirements
+### SPI Timing Requirements
 
 Fill in later, it's on page 8, Table 1 of the User's Guide linked at the bottom.
 
-#### SPI Address Space
+### SPI Address Space
 | Name                      | Address | Address (to) |
 |---------------------------|---------|--------------|
 | Register Space            | 0x00    | 0x2E         |
@@ -66,13 +81,13 @@ Fill in later, it's on page 8, Table 1 of the User's Guide linked at the bottom.
 
 Extended Register Space and Direct Memory Access allow access to 0xFF more addresses each.
 
-##### Register Space Access And Extended Register Space Access
+#### Register Space Access And Extended Register Space Access
 
 The configuration registers on the  CC112X are located on SPI addresses from 0x00 to 0x2E (register space) with address extension command at address 0x2F to access the extended register space. All configuration registers can be written to and read from, this is controlled by the R/W bit in the header byte. All configuration registers can also be accessed with the burst bit set to either 1 or 0. 
 
 Note that all registers in register space have retention. In extended register space, the status registers and FIFO pointers do not have retention. 
 
-##### Command Strobes
+#### Command Strobes
 
 Command Strobes can be viewed as single byte instructions to CC1120. The command strobe registers are accessed by transferring a single header byte (no data is being transferred). The status byte is available on the SO pin when a command strobe is being sent.
 * The Read/Write Bit can be set to either 0 or 1.
@@ -98,7 +113,7 @@ When a SRES strobe is issued, the CSN pin must be kept low and wait for SO to go
 | 0x3C    | SWORRST     | Reset the eWOR timer to the Event1 value |
 | 0x3D    | SNOP        | No operation. May be used to get access to the chip status byte |
 
-##### Direct FIFO Access
+#### Direct FIFO Access
 
 * FIFOs are mapped in Direct Memory Access (accessed by command 0x3E).
   * TXFIFO: 0x00 - 0x7F
@@ -111,13 +126,14 @@ When a SRES strobe is issued, the CSN pin must be kept low and wait for SO to go
 * Neither the TX or RX FIFOs have retention.
 * Both FIFO data and pointers are readable and write-able.
 
-###### TX FIFO
+##### TX FIFO
 TX FIFO is used by writing data into it, and then sending command strobe STX to transmit the packet to the air and move TXFIRST to the next packet. Details depend on how the radio is configured. Strobe STX will transmit from TXFIRST until the next packet begins or TXLAST is reached. You can transmit a single packet repeatedly by writing the address of the packet to TXFIRST, strobing STX, and repeating.
 
-###### RX FIFO
+##### RX FIFO
 
+It's late and I'm tired.
 
-##### Standard FIFO Access
+#### Standard FIFO Access
 
 The TX and RX FIFOs can also be accessed using the standard FIFO push/pop interface with the 0x3F address. When the R/W Bit is 0 the TX FIFO is accessed; when the R/W Bit is 1 the RX FIFO is accessed. Using this access the TX FIFO is write-only and the RX FIFO is read-only. Burst access is available.
 
@@ -128,11 +144,12 @@ If the radio tries to write to the RX FIFO after it is full or if the RX FIFO is
 
 A SFTX command strobe wiull flush the RX FIFO. A SFRX command strobe will flush the RX FIFO. A SFTX or SFRX command strobe can only be issued in the IDLE, TX_FIFO_ERR, or RX_FIFO_ERR states. Both FIFOs are flushed when going to the SLEEP state.
 
-#### GPIO Control Pins
+### GPIO Control Pins
 
 We can configure the GPIO pins to do cool things like MCU input and interrupt, wake-ups, and send status signals.
 
-### Glossary
+Glossary
+----
 
 | Acronym | Phrase | 
 |---------|--------| 
@@ -152,6 +169,7 @@ We can configure the GPIO pins to do cool things like MCU input and interrupt, w
 | SS      | Slave Select |
 | TX      | Transmit |
 
-### Sources
+Sources
+----
 
 * [CC112x User's Guide](http://www.ti.com/lit/pdf/swru295)
