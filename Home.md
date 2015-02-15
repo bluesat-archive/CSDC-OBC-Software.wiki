@@ -4,10 +4,10 @@ Wiki for the design and development of the On Board Computer used in BLUEsat's C
 
 Wiki Contents
 ----
-* [Glossary](../Glossary)
+* [Glossary](./Glossary)
 * BLUEsat Drivers
   * UART
   * SPI
-  * [CC1120](../CC1120-Driver)
+  * [CC1120](./CC1120-Driver)
 * BLUEsat Applications
   * ---
