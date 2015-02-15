@@ -1,23 +1,13 @@
 Description
 ----
+Wiki for the design and development of the On Board Computer used in BLUEsat's Cubesat for the Canadian Satellite Design Challenge.
 
-Contents
+Wiki Contents
 ----
-
-
-BLUEsat Software Development
-----
-
+* [Glossary](../Glossary)
 * BLUEsat Drivers
   * UART
   * SPI
   * [CC1120](../CC1120-Driver)
 * BLUEsat Applications
   * ---
-
-Glossary
-----
-| Acronym | Phrase                              |
-|:--------|:------------------------------------|
-| CSDC    | Canadian Satellite Design Challenge |
-| OBC     | On Board Computer                   |
