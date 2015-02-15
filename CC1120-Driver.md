@@ -53,7 +53,7 @@ CC1120 is configured through a 4-wire SPI interface where CC1120 is the slave.
 * All transfers are done with the most significant bit first.
 * All transactions start with a header byte containing: 
   * Read/Write bit (R/W). 0 is write and 1 is read.
-  * a Burst Bit (B). The Burst Bit allows registers with consecutive address to be accessed efficiently. An internal address counter will start at the 6-bit address provided in the header an increment by one each new byte. Burst access is terminated by setting CSn high.
+  * a Burst Bit (B). The Burst Bit allows registers with consecutive addresses to be accessed efficiently. An internal address counter will start at the 6-bit address provided in the header an increment by one each new byte. Burst access is terminated by setting CSn high.
   * a 6-Bit Address. Refer to the [SPI Address Space](SPI Address Space) for its different uses.
 * A status byte is sent on the SO pin each time a header byte is transmitted in the SI pin.
 * The CSn pin must be kept low during transfers over SPI.
@@ -67,25 +67,26 @@ Fill in later, it's on page 8, Table 1 of the User's Guide linked at the bottom.
 #### Register Space Access And Extended Register Space Access
 
 Table 1. SPI Address Space
+
 | Name                      | Address | 
 |---------------------------|---------|
 | Register Space            | 0x00    |
-|                           | ...     |
-|                           | 0x2E    |
+|  ...                      | ...     |
+| Register Space            | 0x2E    |
 | Extended Register Space   | 0x2F    |
 | Command Strobes           | 0x30    |
-|                           | ...     |
-|                           | 0x3D    |
+|  ...                      | ...     |
+| Command Strobes           | 0x3D    |
 | Direct Memory Access      | 0x3E    |
 | FIFO Access (push/pop)    | 0x3F    |
 
-The configuration registers on the  CC112X are located on SPI addresses from 0x00 to 0x2E, as shown in the table, with the address extension command at address 0x2F to access the Extended Register Space. The Extended Register Space and Direct Memory Access allow access to 256 more addresses each (0xFF = 16*16). All configuration registers can be written to and read from, and this is controlled by the R/W bit in the header byte. All configuration registers can also be accessed with the burst bit set to either 1 or 0. 
+The configuration registers on the  CC112X are located on SPI addresses from 0x00 to 0x2E, as shown in Table 1, with the address extension command at address 0x2F to access the Extended Register Space. The Extended Register Space and Direct Memory Access allow access to 256 more addresses each (0xFF = 16*16). All configuration registers can be written to and read from, and this is controlled by the R/W bit in the header byte. All configuration registers can also be accessed with the burst bit set to either 1 or 0. 
 
 Note that all registers in register space have retention. In extended register space, the status registers and FIFO pointers do not have retention. 
 
 #### Command Strobes
 
-Command Strobes can be viewed as single byte instructions to CC1120. The command strobe registers are accessed by transferring a single header byte (no data is being transferred). The status byte is available on the SO pin when a command strobe is being sent.
+Command Strobes can be viewed as single byte instructions to CC1120. The command strobe registers, with addresses shown in Table 1, are accessed by transferring a single header byte (no data is being transferred). The status byte is available on the SO pin when a command strobe is being sent.
 * The Read/Write Bit can be set to either 0 or 1.
 * The Burst Bit must be 0.
 * The six address bits range from 0x30 to 0x3D.
