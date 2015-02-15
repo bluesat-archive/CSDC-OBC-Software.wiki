@@ -14,12 +14,12 @@ Contents
 
 CC1120 Description
 ----
-CC1120 is from a family of high performance low power RF transceivers designed for operation with a companion MCU, in BLUEsat's case the Arduino Due (OBC). CC1120 automates all common RF related tasks, greatly offloading the OBC. CC1120 will be interfaced to the OBC over a 4-wire SPI interface, allowing the OBC to configure the CC1120, program the CC1120 into different modes, read and write buffered data, and read status information.
+The CC1120 is a high performance, low power RF transceiver designed to operate with a companion MCU - the Arduino Due - in BLUEsat's CubeSat for the Canadian Satellite Design Challenge. The OBC will interface with the CC1120 over a 4-wire SPI interface, allowing the CC1120 to be configured and programmed into different modes (see command strobe), read and write buffered data, and read status information. The CC1120 will automate all common RF related tasks, greatly offloading the OBC on the Arduino Due.
 
 Driver Overview
 ----
 
-The following key parameters can be programmed over the SPI interface, this driver aim's to configure all of them.
+The following key parameters can be programmed using the SPI interface.
 
 * Power-down/power-up mode (SLEEP/IDLE)
 * Crystal oscillator power-up/power-down (IDLE/XOFF)
@@ -41,30 +41,24 @@ The CC1120 Driver is located in `src > Drivers > CC1120`
 Development Tools
 ----
 
-The CC1120 can be configured using TI's SmartRF Studio software. The software is very useful for evaluating performance and debugging. The software is used alongside the TreEB with a the MSP430 USB-Debug-Interface. Bluesat has two TrxEB's available and one MSP430.
+The CC1120 can be configured using TI's SmartRF Studio software. The software is very useful for evaluating performance and debugging. The software is used alongside the TreEB with a the MSP430 USB-Debug-Interface. BLUEsat has two TrxEB's available and one MSP430.
 
-Saleae Logic and the Logic Analiser can be used to sniff the SPI lines to monitor communication and debug. There is only one Logic Analiser available in BLUEsat.
+Saleae Logic and the Logic Analyser can be used to sniff the SPI lines to monitor communication and debug. There is only one Logic Analyser available in BLUEsat.
 
 Microcontroller Interface
 ----
 
-CC1120 is configured with SPI, where CC1120 is the slave. This interface is used to read and write buffered data. 
+CC1120 is configured through a 4-wire SPI interface where CC1120 is the slave.
 
-* All transfers are done most significant bit first.
+* All transfers are done with the most significant bit first.
 * All transactions start with a header byte containing: 
-  * Read/Write bit (R/W)
-  * a Burst Bit (B)
-  * a 6-Bit Address
+  * Read/Write bit (R/W). 0 is write and 1 is read.
+  * a Burst Bit (B). The Burst Bit allows registers with consecutive address to be accessed efficiently. An internal address counter will start at the 6-bit address provided in the header an increment by one each new byte. Burst access is terminated by setting CSn high.
+  * a 6-Bit Address. Refer to the [SPI Address Space](SPI Address Space) for its different uses.
 * A status byte is sent on the SO pin each time a header byte is transmitted in the SI pin.
 * The CSn pin must be kept low during transfers over SPI.
 * When the CSn is pulled low, the SO pin must go low before starting to transfer the header byte. 
   * The SO pin will always go low immediately, unless the chip was in SLEEP or XOFF state, or it has been misconfigured.
-
-In the Read/Write Bit, 0 is write and 1 is read.
-
-The **Burst Bit** allows registers with consecutive address to be accessed efficiently. An internal address counter will start at the 6-bit address provided in the header an increment by one each new byte. Burst access is terminated by setting CSn high.
-
-Refer to the [SPI Address Space](SPI Address Space) for different uses of the **6-Bit Address**.
 
 ### SPI Timing Requirements
 
