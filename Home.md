@@ -11,7 +11,7 @@ BLUEsat Software Development
 * BLUEsat Drivers
   * UART
   * SPI
-  * CC1120
+  * [CC1120](../CC1120-Driver)
 * BLUEsat Applications
   * ---
 
