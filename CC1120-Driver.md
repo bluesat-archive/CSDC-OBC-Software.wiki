@@ -64,20 +64,22 @@ CC1120 is configured through a 4-wire SPI interface where CC1120 is the slave.
 
 Fill in later, it's on page 8, Table 1 of the User's Guide linked at the bottom.
 
-### SPI Address Space
-| Name                      | Address | Address (to) |
-|---------------------------|---------|--------------|
-| Register Space            | 0x00    | 0x2E         |
-| Extended Register Space   | 0x2F    |              |
-| Command Strobes           | 0x30    | 0x3D         |
-| Direct Memory Access      | 0x3E    |              |
-| FIFO Access (push/pop)    | 0x3F    |              |
-
-Extended Register Space and Direct Memory Access allow access to 0xFF more addresses each.
-
 #### Register Space Access And Extended Register Space Access
 
-The configuration registers on the  CC112X are located on SPI addresses from 0x00 to 0x2E (register space) with address extension command at address 0x2F to access the extended register space. All configuration registers can be written to and read from, this is controlled by the R/W bit in the header byte. All configuration registers can also be accessed with the burst bit set to either 1 or 0. 
+Table 1. SPI Address Space
+| Name                      | Address | 
+|---------------------------|---------|
+| Register Space            | 0x00    |
+|                           | ...     |
+|                           | 0x2E    |
+| Extended Register Space   | 0x2F    |
+| Command Strobes           | 0x30    |
+|                           | ...     |
+|                           | 0x3D    |
+| Direct Memory Access      | 0x3E    |
+| FIFO Access (push/pop)    | 0x3F    |
+
+The configuration registers on the  CC112X are located on SPI addresses from 0x00 to 0x2E, as shown in the table, with the address extension command at address 0x2F to access the Extended Register Space. The Extended Register Space and Direct Memory Access allow access to 256 more addresses each (0xFF = 16*16). All configuration registers can be written to and read from, and this is controlled by the R/W bit in the header byte. All configuration registers can also be accessed with the burst bit set to either 1 or 0. 
 
 Note that all registers in register space have retention. In extended register space, the status registers and FIFO pointers do not have retention. 
 
