@@ -148,6 +148,8 @@ We can configure the GPIO pins to do cool things like MCU input and interrupt, w
 Glossary
 ----
 
+_See complete glossary [here](./Glossary)._
+
 | Acronym | Phrase | 
 |---------|--------| 
 | CSn     | Chip Select (_same as SS_) |
