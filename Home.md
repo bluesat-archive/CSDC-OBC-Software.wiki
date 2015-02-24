@@ -4,7 +4,8 @@ Wiki for the design and development of the On Board Computer used in BLUEsat's C
 
 Wiki Contents
 ----
-* [Glossary](./Glossary)
+
+* [Quick Start Guide]
 * [Drivers](./Drivers)
   * UART
   * SPI
