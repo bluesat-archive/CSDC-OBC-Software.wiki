@@ -12,7 +12,9 @@ Drivers' Location
 ----
 
 The Drivers are located in `src > Drivers`.
+
 Each driver will have it's own folder located `src > Drivers > DRIVER_NAME`, with the driver *_drv.c and *_drv.h files within. The driver files should be appended with _drv.
+
 The Atmel drivers are found in `src > Drivers > asf`.
 
 Drivers' Note
