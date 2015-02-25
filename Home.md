@@ -5,7 +5,7 @@ This is the wiki for the design and development of the On Board Computer used in
 Wiki Contents
 ----
 
-* Quick Start Guide
+* [Quick Start Guide](./Quick-Start-Guide)
 * [Software](./Software)
   * [Drivers](./Drivers)
   * [Applications](./Applications)
