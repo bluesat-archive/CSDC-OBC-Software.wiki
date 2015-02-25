@@ -17,6 +17,6 @@ What is?
 ----
 * The **ATSAM3X** is a microprocessor developed by Atmel, we are using the SAM3X8E - the same one the Arduino Due uses.
 * **FreeRTOS** is a popular real-time operating system kernel for embedded devices.
-* The **Atmel IDE** (Integrated development environment) is called Atmel Studio. Atmel Studio 6 is built around Visual Studio 10 and works exactly the same way. It's well made, fully featured IDE.
-* **Solution Explorer** is the file manager build into Atmel Studio.
-* The **SAM ICE** is a JTAG emulator used to help us debug.
+* The **Atmel IDE** is called Atmel Studio. Atmel Studio 6 is built around Visual Studio 10 and works exactly the same way. It's well made, fully featured IDE.
+* **Solution Explorer** is the file manager built into Atmel Studio.
+* The **SAM ICE** is a JTAG emulator used to help us debug the SAM3X8E.
