@@ -1,13 +1,16 @@
-# Contents
+Contents
+----
 
-# List of Drivers
+List of Drivers
+----
 
 * uart
 * spi
 * comms
 * [cc1120](./CC1120-Driver)
 
-# Drivers' Location
+Drivers' Location
+----
 
 The Drivers are located in `src > Drivers`.
 Each driver will have it's own folder located `src > Drivers > DRIVER_NAME`, with the driver *_drv.c and *_drv.h files within. The driver files should be appended with _drv.
@@ -25,7 +28,8 @@ Drivers will be split into two categories:
     * ReadCommandFromEarth (*char inputBuff)
     * SetAttitude(int angle1, int angle2, int angle3)
 
-# Adding a new driver
+Adding a new driver
+----
 
 Instructions if you need to add a new driver:
 
