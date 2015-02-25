@@ -8,10 +8,5 @@ Wiki Contents
 * Quick Start Guide
 * [Software](./Software)
   * [Drivers](./Drivers)
-    * uart
-    * spi
-    * comms
-    * [CC1120](./CC1120-Driver)
   * [Applications](./Applications)
-    * ---
 * [Glossary](./Glossary)
