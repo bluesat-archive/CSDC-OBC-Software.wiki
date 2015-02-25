@@ -1,10 +1,17 @@
 Contents
 ----
 
-### Applications Folder
+List of Applications Folder
+----
 
-The Drivers are located in `src > Applications`
+__No applications at the moment.__
 
+Applications' Location
+----
+
+The applications are located in `src > Applications`.
+
+Each application will have it's own folder located `src > Applications > APPLICATION_NAME`, with the application \*_app.c and \*_app.h files within. The application files should be appended with _app.
 
 Creating a new application
 ----
