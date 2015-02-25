@@ -1,7 +1,7 @@
 Contents
 ----
 
-List of Applications Folder
+List of Applications
 ----
 
 __No applications at the moment.__
