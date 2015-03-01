@@ -1,9 +1,20 @@
 Hardware/Software List
 ----
 
+##### Hardware
+
 * TrxEB
 * Arduino Due
 * Atmel SAM-ICE
+
+##### Software
+
+* Atmel Studio
+* Saleae Logic
+* Smart RF Studio
+
+Guides
+----
 
 ### To connect the CC1120 to the OBC via the TrxEB
 
