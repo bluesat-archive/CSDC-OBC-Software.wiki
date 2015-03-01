@@ -13,6 +13,8 @@ _See chapter 7 of the TrxEB User Guide._
 * Short the MCU pins (1 & 2) on header P4
 * Connect SPI pins on the breakout header
 
+The easiest way to test if the board is connected is to see how the MISO line responds to the MOSI line from the OBC when the CC1120 board is mounted and dismounted.
+
 _not sure about this, need to test this first._
 
 
