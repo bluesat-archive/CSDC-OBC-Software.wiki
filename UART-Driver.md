@@ -7,3 +7,8 @@ Configuration Settings
 |:-----------|:----------|
 | Baudrate   | 9600      |
 | Paritytype | No Parity |
+
+Listening to the board on UART
+----
+
+Make sure the USB cable is connected to the right port on the Ardiuno Due for serial communication (the one NOT labelled 1316).
