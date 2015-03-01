@@ -8,7 +8,7 @@ There are 4 slave enable pins available. We currently use two.
 
 | \#define     | SAM3X I/O Line | Arduino Pin | Used for |
 |:--------    |:--------       |:--------    |:-------- |
-|SPI_DEVICE_0 | PA28           | 10          | __nothing yet__ |
+|SPI_DEVICE_0 | PA28           | 10          | *nothing yet* |
 |SPI_DEVICE_1 | PA29           | 4           | SPI |
 
 ### Chip Select Macro
