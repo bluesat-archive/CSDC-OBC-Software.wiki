@@ -2,11 +2,12 @@ List of Drivers
 ----
 
 * Communication Drivers
-  * comms
-  * uart
-  * spi
+  * [comms](comms-driver)
+  * [comms_uart](uart-driver)
+  * [comms_usart](usart-driver)
+  * [comms_spi](spi-driver)
 * Board Drivers
-  * [cc1120](./CC1120-Driver)
+  * [cc1120](CC1120-Driver)
 
 Drivers' Location
 ----
