@@ -1,1 +1,1 @@
-# [>> HOME <<](home)
+# [Home](home)
