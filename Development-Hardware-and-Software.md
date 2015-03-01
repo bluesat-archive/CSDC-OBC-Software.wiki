@@ -9,8 +9,6 @@ Hardware/Software List
 
 _See chapter 7 of the TrxEB User Guide._
 
-_EM = Evaluation Module_
-
 * Disable the MCUs onboard the TrxEB by switching S2 to 'Disable'.
 * Short the MCU pins (1 & 2) on header P4
 * Connect SPI pins on the breakout header
