@@ -1,0 +1,1 @@
+Will be used to easily communicate over different interfaces.
